@@ -14,6 +14,10 @@ from app.api.v1.langgraph_hitl import router as langgraph_hitl_router
 from app.api.v1.langgraph_memory import router as langgraph_memory_router
 from app.api.v1.langgraph_multi_agent import router as langgraph_multi_agent_router
 from app.api.v1.langgraph_ecommerce_agent import router as ecommerce_agent_router
+from app.api.v1.document_parsing import router as document_parsing_router
+from app.api.v1.document_chunking import router as document_chunking_router
+
+
 
 
 from app.dependencies.auth import verfy_api_key
@@ -43,6 +47,18 @@ api_router.include_router(conversation_router, tags=[ApiTag.CONVERSATIONS], depe
 api_router.include_router(rag_router, tags=[ApiTag.RAG], dependencies=[Depends(verfy_api_key)])
 api_router.include_router(models_router, tags=[ApiTag.MODELS])
 api_router.include_router(agents_router, tags=[ApiTag.AGENTS],dependencies=[Depends(verfy_api_key)])
+
+
+api_router.include_router(
+    document_chunking_router,
+    tags=["Document Chunking"],
+)
+
+
+api_router.include_router(
+    document_parsing_router,
+    tags=["Document Parsing"],
+)
 
 api_router.include_router(
     langgraph_multi_agent_router,
