@@ -7,10 +7,12 @@ requires-python = ">=3.13"
 dependencies = [
     "asyncpg>=0.31.0",
     "beautifulsoup4>=4.15.0",
+    "chromadb>=1.5.9",
     "fastapi>=0.141.1",
     "greenlet>=3.5.6",
     "httpx>=0.28.1",
     "langchain>=1.4.6",
+    "langchain-chroma>=1.2.0",
     "langchain-community>=0.4.2",
     "langchain-core>=1.6.12",
     "langchain-openai>=1.7.2",

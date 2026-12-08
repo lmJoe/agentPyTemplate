@@ -16,6 +16,8 @@ from app.api.v1.langgraph_multi_agent import router as langgraph_multi_agent_rou
 from app.api.v1.langgraph_ecommerce_agent import router as ecommerce_agent_router
 from app.api.v1.document_parsing import router as document_parsing_router
 from app.api.v1.document_chunking import router as document_chunking_router
+from app.api.v1.vector_knowledge import router as vector_knowledge_router
+
 
 
 
@@ -47,6 +49,11 @@ api_router.include_router(conversation_router, tags=[ApiTag.CONVERSATIONS], depe
 api_router.include_router(rag_router, tags=[ApiTag.RAG], dependencies=[Depends(verfy_api_key)])
 api_router.include_router(models_router, tags=[ApiTag.MODELS])
 api_router.include_router(agents_router, tags=[ApiTag.AGENTS],dependencies=[Depends(verfy_api_key)])
+
+api_router.include_router(
+    vector_knowledge_router,
+    tags=["Vector Knowledge"],
+)
 
 
 api_router.include_router(
