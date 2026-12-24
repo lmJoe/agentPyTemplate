@@ -20,7 +20,7 @@ from app.api.v1.vector_knowledge import router as vector_knowledge_router
 from app.api.v1.advanced_retrieval import router as advanced_retrieval_router
 from app.api.v1.rag_evaluation import router as rag_evaluation_router
 from app.api.v1.enterprise_kb import router as enterprise_kb_router
-
+from app.api.v1.mcp_intro import router as mcp_intro_router
 
 
 
@@ -54,6 +54,10 @@ api_router.include_router(rag_router, tags=[ApiTag.RAG], dependencies=[Depends(v
 api_router.include_router(models_router, tags=[ApiTag.MODELS])
 api_router.include_router(agents_router, tags=[ApiTag.AGENTS],dependencies=[Depends(verfy_api_key)])
 
+api_router.include_router(
+    mcp_intro_router,
+    tags=["MCP Intro"],
+)
 
 api_router.include_router(
     enterprise_kb_router,
