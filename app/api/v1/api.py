@@ -24,6 +24,10 @@ from app.api.v1.mcp_intro import router as mcp_intro_router
 from app.api.v1.mcp_server_dev import router as mcp_server_dev_router
 from app.api.v1.agent_mcp import router as agent_mcp_router
 from app.api.v1.multi_agent_intro import router as multi_agent_intro_router
+from app.api.v1.multi_agent_patterns import router as multi_agent_patterns_router
+from app.api.v1.data_analysis_multi_agent import router as data_analysis_multi_agent_router
+from app.api.v1.ai_permissions import router as ai_permissions_router
+
 
 
 from app.dependencies.auth import verfy_api_key
@@ -53,6 +57,23 @@ api_router.include_router(conversation_router, tags=[ApiTag.CONVERSATIONS], depe
 api_router.include_router(rag_router, tags=[ApiTag.RAG], dependencies=[Depends(verfy_api_key)])
 api_router.include_router(models_router, tags=[ApiTag.MODELS])
 api_router.include_router(agents_router, tags=[ApiTag.AGENTS],dependencies=[Depends(verfy_api_key)])
+
+
+api_router.include_router(
+    ai_permissions_router,
+    tags=["AI Permissions"],
+)
+
+
+api_router.include_router(
+    data_analysis_multi_agent_router,
+    tags=["Data Analysis Multi-Agent"],
+)
+
+api_router.include_router(
+    multi_agent_patterns_router,
+    tags=["Multi-Agent Patterns"],
+)
 
 api_router.include_router(
     multi_agent_intro_router,
